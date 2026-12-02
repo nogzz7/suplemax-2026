@@ -1,6 +1,11 @@
 // ========== CONFIGURAÇÃO ==========
 const API_BASE = '/.netlify/functions';
 
+// Preço no formato brasileiro: R$ 1.234,56
+function brl(value) {
+  return 'R$ ' + toNumber(value).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
 function toNumber(value) { 
   const num = parseFloat(value); 
   return isNaN(num) ? 0 : num; 
@@ -64,7 +69,7 @@ function openProductModal(productId) {
   document.getElementById('modal-product-name').textContent = product.name;
   
   // IMAGEM PRINCIPAL: usa image_url (campo principal) ou fallback
-  const mainImage = product.image_url || product.image_1 || 'https://picsum.photos/350/350?random=main';
+  const mainImage = product.image_url || product.image_1 || '/images/sem-foto.svg';
   document.getElementById('modal-main-image').src = mainImage;
   
   const cat = categories.find(c => c.slug === product.collection);
@@ -79,9 +84,9 @@ function openProductModal(productId) {
   document.getElementById('modal-rating-count').textContent = `(${product.rating || 4})`;
   
   const isOnSale = product.on_sale && product.original_price > product.price;
-  document.getElementById('modal-current-price').textContent = `R$ ${toNumber(product.price).toFixed(2)}`;
+  document.getElementById('modal-current-price').textContent = `${brl(toNumber(product.price))}`;
   if (isOnSale) {
-    document.getElementById('modal-original-price').textContent = `R$ ${toNumber(product.original_price).toFixed(2)}`;
+    document.getElementById('modal-original-price').textContent = `${brl(toNumber(product.original_price))}`;
     document.getElementById('modal-original-price').style.display = 'inline';
   } else {
     document.getElementById('modal-original-price').style.display = 'none';
@@ -92,7 +97,7 @@ function openProductModal(productId) {
   const feePercent = cardFees[maxInstallments] / 100;
   const priceWithFee = toNumber(product.price) * (1 + feePercent);
   const installmentValue = priceWithFee / maxInstallments;
-  document.getElementById('modal-installment').innerHTML = `em até <strong>${maxInstallments}x de R$ ${installmentValue.toFixed(2)}</strong> ${feePercent > 0 ? `(juros de ${cardFees[maxInstallments]}% incluídos)` : 'sem juros'}`;
+  document.getElementById('modal-installment').innerHTML = `em até <strong>${maxInstallments}x de ${brl(installmentValue)}</strong> ${feePercent > 0 ? `(juros de ${cardFees[maxInstallments]}% incluídos)` : 'sem juros'}`;
   // ========== FIM [TAXA] ==========
   
   const inStock = product.inventory > 0;
@@ -303,7 +308,7 @@ function buildProductCard(product) {
   const salePercentage = product.sale_percentage || Math.round((1 - toNumber(product.price) / toNumber(product.original_price)) * 100);
   const cat = categories.find(c => c.slug === product.collection);
   const catName = cat ? cat.name : (categoryNames[product.collection] || product.collection);
-  const imgUrl = product.image_url || product.image_1 || 'https://picsum.photos/220/220?random=prod';
+  const imgUrl = product.image_url || product.image_1 || '/images/sem-foto.svg';
   const overlayHtml = isOutOfStock ? `<div class="out-of-stock-label">ESGOTADO</div>` : '';
 
   return `<div class="product-card">
@@ -313,7 +318,7 @@ function buildProductCard(product) {
       ${product.best_seller ? `<div class="badge badge-best">Mais Vendido</div>` : ''}
     </div>
     ${overlayHtml}
-    <img src="${imgUrl}" alt="${product.name}" class="product-image" onclick="openProductModal(${product.id})" style="cursor:pointer;" onerror="this.src='https://picsum.photos/220/220?random=error'">
+    <img src="${imgUrl}" alt="${product.name}" class="product-image" onclick="openProductModal(${product.id})" style="cursor:pointer;" onerror="this.onerror=null;this.src='/images/sem-foto.svg'">
     <div class="product-info">
       <span class="product-category" onclick="openProductModal(${product.id})" style="cursor:pointer;">${catName}</span>
       <h3 class="product-title" onclick="openProductModal(${product.id})" style="cursor:pointer;">${product.name}</h3>
@@ -325,10 +330,10 @@ function buildProductCard(product) {
         ${isOutOfStock ? '<i class="fas fa-times-circle out-of-stock"></i> <span class="out-of-stock">Esgotado</span>' : '<i class="fas fa-check-circle in-stock"></i> <span class="in-stock">Em estoque</span>'}
       </div>
       <div class="product-price" onclick="openProductModal(${product.id})" style="cursor:pointer;">
-        ${isOnSale ? `<span class="original-price">R$ ${toNumber(product.original_price).toFixed(2)}</span>` : ''}
-        <span class="current-price">R$ ${toNumber(product.price).toFixed(2)}</span>
+        ${isOnSale ? `<span class="original-price">${brl(toNumber(product.original_price))}</span>` : ''}
+        <span class="current-price">${brl(toNumber(product.price))}</span>
       </div>
-      <p class="installment" onclick="openProductModal(${product.id})" style="cursor:pointer;">em até <strong>6x de R$ ${(toNumber(product.price) / 6).toFixed(2)}</strong> sem juros</p>
+      <p class="installment" onclick="openProductModal(${product.id})" style="cursor:pointer;">em até <strong>6x de ${brl(toNumber(product.price) * (1 + cardFees[6] / 100) / 6)}</strong> no cartão</p>
       ${!isOutOfStock ? `<button class="btn-buy" onclick="event.stopPropagation(); addToCart(${product.id})"><i class="fas fa-shopping-cart"></i> COMPRAR</button>` : ''}
     </div>
   </div>`;
@@ -380,12 +385,12 @@ function renderSearchSuggestions(term) {
     box.innerHTML = `<div class="search-suggestion-empty">Nenhum produto encontrado</div>`;
   } else {
     box.innerHTML = matches.map(product => {
-      const imgUrl = product.image_url || product.image_1 || 'https://picsum.photos/80/80?random=suggestion';
+      const imgUrl = product.image_url || product.image_1 || '/images/sem-foto.svg';
       return `<div class="search-suggestion-item" onclick="selectSearchSuggestion(${product.id})">
-        <img src="${imgUrl}" class="search-suggestion-image" onerror="this.src='https://picsum.photos/80/80?random=suggestionError'">
+        <img src="${imgUrl}" class="search-suggestion-image" onerror="this.onerror=null;this.src='/images/sem-foto.svg'">
         <div class="search-suggestion-info">
           <div class="search-suggestion-name">${product.name}</div>
-          <div class="search-suggestion-price">R$ ${toNumber(product.price).toFixed(2)}</div>
+          <div class="search-suggestion-price">${brl(toNumber(product.price))}</div>
         </div>
       </div>`;
     }).join('');
@@ -415,10 +420,11 @@ function renderCategories() {
   ];
   container.innerHTML = catsToShow.map(cat => {
     const count = products.filter(p => p.collection === cat.slug).length;
+    if (products.length && count === 0) return '';   // categoria vazia não aparece
     return `<div class="category-card" onclick="filterProducts('${cat.slug}')">
       <div class="category-icon"><i class="fas ${cat.icon || 'fa-tag'}"></i></div>
       <h3>${cat.name}</h3>
-      <p style="color:var(--gray-600); font-size:14px;">${count} produtos</p>
+      <p style="color:var(--gray-600); font-size:14px;">${count} ${count === 1 ? 'produto' : 'produtos'}</p>
     </div>`;
   }).join('');
 }
@@ -452,22 +458,22 @@ function loadFlashSaleProducts() {
     const savings = originalPrice - currentPrice;
     const cat = categories.find(c => c.slug === product.collection);
     const catName = cat ? cat.name : (categoryNames[product.collection] || product.collection);
-    const imgUrl = product.image_url || product.image_1 || 'https://picsum.photos/220/220?random=flash';
+    const imgUrl = product.image_url || product.image_1 || '/images/sem-foto.svg';
     return `
       <div class="flash-sale-card" onclick="openProductModal(${product.id})">
         ${hasOwnSale ? `<div class="sale-ribbon">-${salePercentage}%</div>` : ''}
-        <img src="${imgUrl}" alt="${product.name}" class="product-image" onerror="this.src='https://picsum.photos/220/220?random=flashError'">
+        <img src="${imgUrl}" alt="${product.name}" class="product-image" onerror="this.onerror=null;this.src='/images/sem-foto.svg'">
         <div class="product-info">
           <span class="product-category">${catName}</span>
           <h3 class="product-title">${product.name}</h3>
           <div class="flash-sale-price">
-            ${hasOwnSale ? `<span class="original">R$ ${originalPrice.toFixed(2)}</span>` : ''}
-            <span class="current">R$ ${currentPrice.toFixed(2)}</span>
+            ${hasOwnSale ? `<span class="original">${brl(originalPrice)}</span>` : ''}
+            <span class="current">${brl(currentPrice)}</span>
             ${hasOwnSale ? `<span class="discount-badge">-${salePercentage}%</span>` : ''}
           </div>
           ${hasOwnSale ? `<div class="flash-sale-savings">
             <i class="fas fa-piggy-bank"></i>
-            <span>Economize R$ ${savings.toFixed(2)}</span>
+            <span>Economize ${brl(savings)}</span>
           </div>` : ''}
           <button class="btn-flash-sale" onclick="event.stopPropagation(); addToCart(${product.id})">
             <i class="fas fa-shopping-cart"></i> COMPRAR AGORA
@@ -542,7 +548,7 @@ function addToCart(productId, flavor = null) {
       id: product.id,
       name: displayName,
       price: product.price,
-      image: product.image_url || product.image_1 || 'https://picsum.photos/80/80?random=cart',
+      image: product.image_url || product.image_1 || '/images/sem-foto.svg',
       quantity: 1,
       flavor: flavor ? { name: flavor.name, image: flavor.image, label: variantLabel } : null
     });
@@ -578,12 +584,12 @@ function renderCartItems() {
     const price = toNumber(item.price);
     const imgSrc = item.image && item.image !== 'null' && item.image !== '' 
       ? item.image 
-      : 'https://picsum.photos/80/80?random=cartItem';
+      : '/images/sem-foto.svg';
     return `<div class="cart-item">
-      <img src="${imgSrc}" class="cart-item-image" onerror="this.src='https://picsum.photos/80/80?random=cartError'">
+      <img src="${imgSrc}" class="cart-item-image" onerror="this.onerror=null;this.src='/images/sem-foto.svg'">
       <div class="cart-item-info">
         <div class="cart-item-title">${item.name}</div>
-        <div class="cart-item-price">R$ ${price.toFixed(2)}</div>
+        <div class="cart-item-price">${brl(price)}</div>
         <div class="cart-item-actions">
           <div class="quantity-control">
             <button class="quantity-btn" onclick="updateQuantity(${idx}, -1)">-</button>
@@ -615,11 +621,11 @@ function renderCartItems() {
   // ========== FIM [TAXA] ==========
   
   summary.innerHTML = `
-    <div class="summary-row"><span>Subtotal:</span><span>R$ ${subtotal.toFixed(2)}</span></div>
-    ${discount > 0 ? `<div class="summary-row discount-row"><span>Desconto (${activeCoupon?.code || ''}):</span><span>- R$ ${discount.toFixed(2)}</span></div>` : ''}
-    ${feeAmount > 0 ? `<div class="summary-row"><span>Juros cartão (${installments}x):</span><span>R$ ${feeAmount.toFixed(2)}</span></div>` : ''}
-    ${activeCoupon ? `<div class="summary-row discount-row"><span>Cupom ${activeCoupon.code}:</span><span>- R$ ${discount.toFixed(2)}</span><button onclick="removeCoupon()" style="background:none; border:none; color:var(--danger); cursor:pointer;"><i class="fas fa-times"></i></button></div>` : ''}
-    <div class="summary-row summary-total"><span>Total:</span><span>R$ ${totalWithFee.toFixed(2)}</span></div>
+    <div class="summary-row"><span>Subtotal:</span><span>${brl(subtotal)}</span></div>
+    ${discount > 0 ? `<div class="summary-row discount-row"><span>Desconto (${activeCoupon?.code || ''}):</span><span>- ${brl(discount)}</span></div>` : ''}
+    ${feeAmount > 0 ? `<div class="summary-row"><span>Juros cartão (${installments}x):</span><span>${brl(feeAmount)}</span></div>` : ''}
+    ${activeCoupon ? `<div class="summary-row discount-row"><span>Cupom ${activeCoupon.code}:</span><span>- ${brl(discount)}</span><button onclick="removeCoupon()" style="background:none; border:none; color:var(--danger); cursor:pointer;"><i class="fas fa-times"></i></button></div>` : ''}
+    <div class="summary-row summary-total"><span>Total:</span><span>${brl(totalWithFee)}</span></div>
   `;
 }
 // ========== FIM DA FUNÇÃO MODIFICADA ==========
@@ -736,13 +742,13 @@ function sendWhatsAppMessage(name, phone, items, total, orderId, discount, coupo
   msg += `*📦 ITENS DO PEDIDO:*\n`;
   items.forEach((item, i) => {
     const flavorText = item.flavor ? ` (${item.flavor.label || 'Sabor'}: ${item.flavor.name})` : '';
-    msg += `${i+1}. ${item.name}${flavorText}\n   Quantidade: ${item.quantity}\n   Preço unitário: R$ ${toNumber(item.price).toFixed(2)}\n   Subtotal: R$ ${(toNumber(item.price) * item.quantity).toFixed(2)}\n\n`;
+    msg += `${i+1}. ${item.name}${flavorText}\n   Quantidade: ${item.quantity}\n   Preço unitário: ${brl(toNumber(item.price))}\n   Subtotal: ${brl((toNumber(item.price) * item.quantity))}\n\n`;
   });
   const subtotal = items.reduce((s, i) => s + toNumber(i.price) * i.quantity, 0);
-  msg += `*💰 RESUMO DO PEDIDO:*\nSubtotal: R$ ${subtotal.toFixed(2)}\nFrete: A combinar\n`;
-  if (discount > 0) msg += `Desconto: R$ ${discount.toFixed(2)}\n`;
-  if (feeAmount > 0) msg += `*Juros cartão (${installments}x):* R$ ${feeAmount.toFixed(2)}\n`;
-  msg += `*TOTAL DO PEDIDO: R$ ${total.toFixed(2)}*\n\n`;
+  msg += `*💰 RESUMO DO PEDIDO:*\nSubtotal: ${brl(subtotal)}\nFrete: A combinar\n`;
+  if (discount > 0) msg += `Desconto: ${brl(discount)}\n`;
+  if (feeAmount > 0) msg += `*Juros cartão (${installments}x):* ${brl(feeAmount)}\n`;
+  msg += `*TOTAL DO PEDIDO: ${brl(total)}*\n\n`;
   msg += `*📍 ENDEREÇO DE ENTREGA:*\n${address.address}, ${address.number}\n${address.neighborhood}\n${address.city} - ${address.state}\nCEP: ${address.cep}\n\n`;
   msg += `*💳 FORMA DE PAGAMENTO:* ${payment} ${payment === 'Cartão de Crédito' ? `(${installments}x)` : ''}\n\n`;
   msg += `✅ *Aguardando confirmação de pagamento para iniciar a produção/entrega.*\n\n`;
@@ -864,15 +870,15 @@ function setupEvents() {
       container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem;"><i class="fas fa-search" style="font-size:64px;"></i><h3>Nenhum produto encontrado</h3></div>`;
     } else {
       container.innerHTML = filtered.map(product => {
-        const imgUrl = product.image_url || product.image_1 || 'https://picsum.photos/220/220?random=search';
+        const imgUrl = product.image_url || product.image_1 || '/images/sem-foto.svg';
         const cat = categories.find(c => c.slug === product.collection);
         const catName = cat ? cat.name : (categoryNames[product.collection] || product.collection);
         return `<div class="product-card" onclick="openProductModal(${product.id})">
-          <img src="${imgUrl}" class="product-image" onerror="this.src='https://picsum.photos/220/220?random=searchError'">
+          <img src="${imgUrl}" class="product-image" onerror="this.onerror=null;this.src='/images/sem-foto.svg'">
           <div class="product-info">
             <span class="product-category">${catName}</span>
             <h3 class="product-title">${product.name}</h3>
-            <div class="product-price"><span class="current-price">R$ ${toNumber(product.price).toFixed(2)}</span></div>
+            <div class="product-price"><span class="current-price">${brl(toNumber(product.price))}</span></div>
           </div>
         </div>`;
       }).join('');
