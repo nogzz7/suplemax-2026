@@ -19,7 +19,6 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Promoção Camiseta SUPLEMAX">
   <meta property="og:url" content="https://suplemaxcrz.com/">
-  <meta property="fb:app_id" content="SEU_APP_ID_AQUI">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
@@ -61,6 +60,9 @@
   
   <!-- Nosso CSS -->
   <link rel="stylesheet" href="style.css">
+  <!-- Tema 2026: paleta nova, responsivo e animações -->
+  <link rel="stylesheet" href="tema-2026.css">
+  <meta name="theme-color" content="#0C0C0E">
 </head>
 <body>
   <div class="loading" id="loading">
@@ -71,9 +73,17 @@
   <div class="header-top">
     <div class="container">
       <div class="header-top-content">
-        <div class="discount-tag">
-          <i class="fas fa-truck"></i>
-          ENVIAMOS PARA TODO O BRASIL
+        <div class="faixa-topo" aria-label="Avisos">
+          <div class="faixa-trilho">
+            <span><i class="fas fa-truck"></i> ENVIAMOS PARA TODO O BRASIL</span>
+            <span><i class="fas fa-credit-card"></i> PARCELE EM ATÉ 6X NO CARTÃO</span>
+            <span><i class="fas fa-bolt"></i> PIX: PEDIDO CONFIRMADO NA HORA</span>
+            <span><i class="fas fa-tshirt"></i> CHEGOU A MODA FIT SUPLEMAX</span>
+            <span aria-hidden="true"><i class="fas fa-truck"></i> ENVIAMOS PARA TODO O BRASIL</span>
+            <span aria-hidden="true"><i class="fas fa-credit-card"></i> PARCELE EM ATÉ 6X NO CARTÃO</span>
+            <span aria-hidden="true"><i class="fas fa-bolt"></i> PIX: PEDIDO CONFIRMADO NA HORA</span>
+            <span aria-hidden="true"><i class="fas fa-tshirt"></i> CHEGOU A MODA FIT SUPLEMAX</span>
+          </div>
         </div>
       </div>
     </div>
@@ -86,7 +96,7 @@
         <a href="#" class="logo">
           <div class="logo-image-container">
             <img src="https://i.ibb.co/SwR5Qmp1/l2.png" alt="SUPLEMAX Logo" class="logo-image"
-                 onerror="this.src='https://via.placeholder.com/60/D32F2F/FFFFFF?text=SM';">
+                 onerror="this.onerror=null;this.src='/images/sem-foto.svg';">
           </div>
           <div class="logo-text">
             <div class="logo-main">SUPLE<span>MAX</span></div>
@@ -126,23 +136,38 @@
     <div class="container">
       <div class="banner-carousel" id="banner-carousel">
         <div class="banner-track" id="banner-track">
-          <div class="banner-slide">
+          <a class="banner-slide" href="#roupas-section" aria-label="Chegou a Moda Fit SUPLEMAX, a partir de R$ 55">
             <div class="banner-frame">
-              <video class="banner-image" autoplay muted loop playsinline>
-                <source src="/images/whey.mp4" type="video/mp4">
-              </video>
+              <picture>
+                <source media="(max-width: 700px)" srcset="/images/banners/modafit-cel.webp" width="1080" height="1350">
+                <img src="/images/banners/modafit-pc.webp" alt="Chegou a Moda Fit SUPLEMAX, a partir de R$ 55" class="banner-image" width="1920" height="720" loading="eager" fetchpriority="high" decoding="async">
+              </picture>
             </div>
-          </div>
-          <div class="banner-slide">
+          </a>
+          <a class="banner-slide" href="#products" data-produto="4" aria-label="100% Whey Max Titanium 900 g por R$ 137,70">
             <div class="banner-frame">
-              <img src="/images/banner-camisa1.jpeg" alt="Promoção Camiseta SUPLEMAX" class="banner-image">
+              <picture>
+                <source media="(max-width: 700px)" srcset="/images/banners/whey-cel.webp" width="1080" height="1350">
+                <img src="/images/banners/whey-pc.webp" alt="100% Whey Max Titanium 900 g por R$ 137,70" class="banner-image" width="1920" height="720" loading="eager" decoding="async">
+              </picture>
             </div>
-          </div>
-          <div class="banner-slide">
+          </a>
+          <a class="banner-slide" href="#products" data-produto="9" aria-label="Creatina Hardcore Integralmedica 300 g por R$ 92,80">
             <div class="banner-frame">
-              <img src="/images/banner-camisa2.jpeg" alt="Promoção Camiseta SUPLEMAX" class="banner-image">
+              <picture>
+                <source media="(max-width: 700px)" srcset="/images/banners/creatina-cel.webp" width="1080" height="1350">
+                <img src="/images/banners/creatina-pc.webp" alt="Creatina Hardcore Integralmedica 300 g por R$ 92,80" class="banner-image" width="1920" height="720" loading="eager" decoding="async">
+              </picture>
             </div>
-          </div>
+          </a>
+          <a class="banner-slide" href="https://wa.me/5533998608453" target="_blank" rel="noopener" aria-label="Enviamos para todo o Brasil, parcele em até 6x">
+            <div class="banner-frame">
+              <picture>
+                <source media="(max-width: 700px)" srcset="/images/banners/entrega-cel.webp" width="1080" height="1350">
+                <img src="/images/banners/entrega-pc.webp" alt="Enviamos para todo o Brasil, parcele em até 6x" class="banner-image" width="1920" height="720" loading="eager" decoding="async">
+              </picture>
+            </div>
+          </a>
         </div>
         <button class="banner-nav banner-nav-prev" id="banner-prev" aria-label="Banner anterior"><i class="fas fa-chevron-left"></i></button>
         <button class="banner-nav banner-nav-next" id="banner-next" aria-label="Próximo banner"><i class="fas fa-chevron-right"></i></button>
@@ -176,7 +201,7 @@
     <div class="container">
       <div class="mini-banners-grid">
         <div class="mini-banner"><h3>ENTREGA RÁPIDA</h3><p>Enviamos para todo Brasil!</p><a href="#" class="banner-button" onclick="event.preventDefault(); showNotification('Enviamos para todo o Brasil! Prazo de entrega de 3 a 10 dias úteis.', 'success');">Saiba Mais</a></div>
-        <div class="mini-banner"><h3>PARCELE EM ATÉ 6X</h3><p>No cartão de crédito.</p><a href="#" class="banner-button" onclick="event.preventDefault(); showNotification('Parcelamento em até 6x no cartão de crédito, com juros informados no carrinho.', 'success');">Ver Condições</a></div>
+        <div class="mini-banner"><h3>PARCELE EM ATÉ 6X</h3><p>No cartão de crédito.</p><a href="#" class="banner-button" onclick="event.preventDefault(); showNotification('Parcelamento em até 6x no cartão de crédito. A taxa da maquininha aparece no carrinho antes de fechar o pedido.', 'success');">Ver Condições</a></div>
         <div class="mini-banner"><h3>SOBRE A SUPLEMAX</h3><p>Conheça nossa história.</p><a href="javascript:void(0)" onclick="openAbout()" class="banner-button">Conheça</a></div>
       </div>
     </div>
@@ -228,16 +253,16 @@
     <div class="container">
       <h2 class="section-title text-center mb-6">Por que escolher a <span>SUPLEMAX</span>?</h2>
       <div class="benefits-grid">
-        <div class="benefit-item"><div class="benefit-icon"><i class="fas fa-shield-alt"></i></div><h3>Qualidade Garantida</h3><p>Produtos testados e certificados.</p></div>
+        <div class="benefit-item"><div class="benefit-icon"><i class="fas fa-shield-alt"></i></div><h3>Marcas Conhecidas</h3><p>Max Titanium, Integralmedica, Growth e mais.</p></div>
         <div class="benefit-item"><div class="benefit-icon"><i class="fas fa-truck"></i></div><h3>Entrega Rápida</h3><p>Prazo de 3 a 10 dias úteis.</p></div>
-        <div class="benefit-item"><div class="benefit-icon"><i class="fas fa-credit-card"></i></div><h3>Pagamento Seguro</h3><p>Site 100% seguro.</p></div>
-        <div class="benefit-item"><div class="benefit-icon"><i class="fas fa-headset"></i></div><h3>Suporte 24/7</h3><p>Equipe especializada.</p></div>
+        <div class="benefit-item"><div class="benefit-icon"><i class="fas fa-credit-card"></i></div><h3>PIX, Cartão ou Boleto</h3><p>Parcele em até 6x no cartão.</p></div>
+        <div class="benefit-item"><div class="benefit-icon"><i class="fab fa-whatsapp"></i></div><h3>Atendimento no WhatsApp</h3><p>Tire suas dúvidas antes de comprar.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- DEPOIMENTOS (conteúdo de exemplo — trocar pelos depoimentos reais dos clientes) -->
-  <section class="testimonials-section section">
+  <!-- DEPOIMENTOS: ESCONDIDOS (eram de exemplo). Troque pelos depoimentos REAIS dos clientes e tire o "hidden". -->
+  <section class="testimonials-section section" hidden>
     <div class="container">
       <h2 class="section-title text-center mb-6">O que dizem nossos <span>clientes</span></h2>
       <div class="testimonials-grid">
@@ -414,5 +439,6 @@
   <div class="notification" id="notification"></div>
   
   <script src="script.js"></script>
+  <script src="animacoes.js" defer></script>
 </body>
 </html>
