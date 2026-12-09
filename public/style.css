@@ -407,6 +407,19 @@ input, select, textarea {
   display: block;
 }
 
+.seo-heading-section {
+  padding: var(--space-sm) 0 0;
+}
+
+.seo-heading {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-600);
+  letter-spacing: 0.02em;
+}
+
 .roupas-banner {
   width: 100%;
   height: auto;
