@@ -1,0 +1,163 @@
+/* ==========================================================================
+   SUPLEMAX — Tema 2026 (vem DEPOIS do style.css e só sobrescreve)
+   Paleta nova + celular + animações. Pra voltar ao visual antigo, é só tirar
+   o <link href="tema-2026.css"> do index.html.
+   ========================================================================== */
+
+/* ---------- PALETA ----------
+   Vermelho Max  #E3161B  cor da marca (botões, destaques)
+   Brasa         #FF5A1F  laranja do logo (degradês, energia)
+   Ouro          #FFB400  selos, desconto, avisos
+   Carvão        #0C0C0E  fundo escuro
+   Grafite       #18181C  cartões escuros
+   Aço           #2A2A31  bordas no escuro
+   Gelo          #F6F6F7  fundo claro
+   Verde compra  #16A34A  botão de comprar / em estoque
+*/
+:root {
+  --max: #E3161B;
+  --max-escuro: #A80D12;
+  --brasa: #FF5A1F;
+  --ouro: #FFB400;
+  --carvao: #0C0C0E;
+  --grafite: #18181C;
+  --aco: #2A2A31;
+  --gelo: #F6F6F7;
+  --verde: #16A34A;
+  --degrade-max: linear-gradient(90deg, var(--max), var(--brasa));
+
+  /* mapeia nos nomes que o style.css já usa */
+  --primary: var(--max);
+  --primary-dark: var(--max-escuro);
+  --primary-light: #FFE9E9;
+  --primary-rgb: 227, 22, 27;
+  --secondary: var(--carvao);
+  --secondary-light: var(--grafite);
+  --accent: var(--brasa);
+  --accent-dark: var(--max-escuro);
+  --gold: var(--ouro);
+  --gold-light: #FFE3A3;
+  --gold-dark: #C98A00;
+  --cta-green: var(--verde);
+  --cta-green-dark: #12813C;
+  --success: var(--verde);
+  --danger: var(--max);
+  --gray-50: var(--gelo);
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--gelo); overflow-x: hidden; }
+img, video { max-width: 100%; }
+
+/* ---------- FAIXA DO TOPO (avisos passando) ---------- */
+.header-top { background: var(--carvao); overflow: hidden; }
+.faixa-topo { overflow: hidden; width: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.faixa-trilho { display: flex; width: max-content; animation: faixa 32s linear infinite; }
+.faixa-trilho span { white-space: nowrap; padding: 0 34px; font-size: 12px; font-weight: 800; letter-spacing: .08em; color: #fff; }
+.faixa-trilho i { color: var(--ouro); margin-right: 6px; }
+@keyframes faixa { to { transform: translateX(-50%); } }
+
+/* ---------- CABEÇALHO fixo com vidro ---------- */
+.main-header { position: sticky; top: 0; z-index: 900; background: rgba(255,255,255,.88); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); transition: box-shadow .3s, background .3s; }
+.main-header.rolou { box-shadow: 0 8px 30px rgba(0,0,0,.08); background: rgba(255,255,255,.96); }
+.logo-main span { color: var(--max); }
+.search-box { transition: box-shadow .25s, border-color .25s; }
+.search-box:focus { border-color: var(--max); box-shadow: 0 0 0 4px rgba(227,22,27,.15); outline: none; }
+.cart-count { background: var(--degrade-max); box-shadow: 0 4px 12px rgba(227,22,27,.45); }
+.cart-count.pulou { animation: pulo .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes pulo { 40% { transform: scale(1.5); } }
+
+/* ---------- BANNER ---------- */
+.banner-2anos { background: radial-gradient(70% 120% at 70% 0%, #2a0d0e 0%, var(--carvao) 60%); }
+.banner-frame { box-shadow: 0 30px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.06); border-radius: 22px; }
+.banner-slide { display: block; color: inherit; }
+.banner-image { width: 100%; height: auto; aspect-ratio: 1920 / 720; object-fit: cover; }
+.banner-slide .banner-image { transform: scale(1.04); transition: transform 6s ease-out; }
+.banner-slide.ativo .banner-image { transform: scale(1); }
+.banner-track { transition: transform .7s cubic-bezier(.65,0,.35,1); }
+.banner-dots { position: static; transform: none; justify-content: center; margin-top: 14px; }
+.banner-dot { width: 10px; height: 10px; transition: width .35s, background .35s; }
+.banner-dot.active { width: 30px; border-radius: 999px; background: var(--ouro); border-color: var(--ouro); }
+.banner-nav { background: rgba(12,12,14,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background .2s, transform .2s; }
+.banner-nav:hover { background: var(--max); }
+.banner-nav-prev:hover { transform: translateY(-50%) translateX(-3px); }
+.banner-nav-next:hover { transform: translateY(-50%) translateX(3px); }
+
+/* ---------- TÍTULOS ---------- */
+.section-title span, .flash-sale-title span { background: var(--degrade-max); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.flash-sale-icon { background: var(--degrade-max); animation: chama 2.2s ease-in-out infinite; }
+@keyframes chama { 50% { box-shadow: 0 0 0 10px rgba(255,90,31,.15), 0 0 30px rgba(255,90,31,.5); } }
+.flash-sale-badge { background: var(--ouro); color: #111; }
+
+/* ---------- CARTÕES DE PRODUTO ---------- */
+.product-card, .flash-sale-card, .category-card, .benefit-item, .mini-banner {
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+}
+.product-card, .flash-sale-card { border-radius: 18px; overflow: hidden; }
+@media (hover: hover) {
+  .product-card:hover, .flash-sale-card:hover { transform: translateY(-6px); box-shadow: 0 22px 40px rgba(0,0,0,.14); }
+  .category-card:hover, .benefit-item:hover, .mini-banner:hover { transform: translateY(-4px); }
+  .product-card:hover .product-image, .flash-sale-card:hover .product-image { transform: scale(1.06); }
+}
+.product-image { transition: transform .5s cubic-bezier(.2,.8,.2,1); object-fit: contain; }
+.current-price { color: var(--carvao); font-weight: 900; }
+.badge-sale { background: var(--max); }
+.badge-new { background: var(--ouro); color: #111; }
+.installment { color: var(--gray-600); }
+
+/* botões com brilho passando */
+.btn-buy, .checkout-btn, .btn-primary, .banner-button, .btn-newsletter { position: relative; overflow: hidden; transition: transform .2s, box-shadow .2s, filter .2s; }
+.btn-buy::after, .checkout-btn::after, .btn-primary::after, .btn-newsletter::after {
+  content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent);
+  transform: skewX(-20deg); animation: brilho 3.6s ease-in-out infinite;
+}
+@keyframes brilho { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+.btn-buy:active, .checkout-btn:active, .btn-primary:active { transform: scale(.97); }
+.btn-buy { background: var(--verde); border-radius: 999px; font-weight: 800; letter-spacing: .03em; }
+.btn-buy:hover { filter: brightness(1.08); box-shadow: 0 10px 24px rgba(22,163,74,.35); }
+
+/* categorias e mini banners */
+.category-icon { background: var(--primary-light); color: var(--max); }
+.category-card:hover .category-icon { background: var(--degrade-max); color: #fff; }
+.mini-banner { border-radius: 18px; background: linear-gradient(135deg, var(--max), var(--brasa)); }
+.mini-banner:nth-child(2) { background: linear-gradient(135deg, var(--grafite), #000); }
+.mini-banner:nth-child(3) { background: linear-gradient(135deg, var(--max-escuro), var(--max)); }
+.benefit-icon { background: var(--degrade-max); color: #fff; }
+
+/* rodapé e newsletter */
+footer { background: var(--carvao); }
+.newsletter-section { background: radial-gradient(80% 140% at 20% 0%, var(--max) 0%, var(--max-escuro) 45%, var(--carvao) 100%); }
+
+/* ---------- ENTRADA AO ROLAR (o animacoes.js põe .revelar) ---------- */
+.revelar { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--atraso, 0s); }
+.revelar.visivel { opacity: 1; transform: none; }
+
+/* ---------- CELULAR ---------- */
+@media (max-width: 700px) {
+  .container { padding-left: 16px; padding-right: 16px; }
+  .banner-section { padding: 14px 0 18px; }
+  .banner-image { aspect-ratio: 1080 / 1350; }
+  .banner-frame { border-radius: 18px; }
+  .banner-nav { display: none; }   /* no celular é arrastar com o dedo */
+  .main-header { position: relative; }   /* no celular o cabeçalho é alto: não fica grudado */
+  .main-header .header-content { gap: 10px; padding: 10px 0; }
+  .header-actions { gap: 22px; }
+  .soon-badge { display: none; }
+  .search-box { font-size: 16px; } /* 16px: o iPhone não dá zoom ao tocar */
+  .products-grid { gap: 12px; }
+  .product-card .product-info { padding: 10px; }
+  .btn-buy { min-height: 44px; }
+  .faixa-trilho span { font-size: 11px; padding: 0 22px; }
+  .section { padding-top: 40px; padding-bottom: 40px; }
+}
+@media (max-width: 380px) {
+  .products-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .product-title { font-size: 13px; }
+}
+
+/* quem pediu menos movimento no celular/PC não vê animação */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .revelar { opacity: 1; transform: none; }
+}
